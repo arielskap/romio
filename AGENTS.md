@@ -1,7 +1,5 @@
 # AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 Roku (BrightScript + SceneGraph) app that works like the user's Stremio account: logs into api.strem.io, uses the account's addons and library ("Continuar viendo"), and plays the sources its addons return through Real-Debrid. Target device: Roku Express 3900X (no HEVC, no AC3/EAC3 decoding, ~100 MB app memory). User-facing text is Spanish (rioplatense); code and comments are English.
 
 ## Commands
@@ -13,6 +11,7 @@ All scripts read `.env` (`ROKU_HOST`, `ROKU_PASSWORD`, `STREMIO_EMAIL`, `STREMIO
 - `npm test` — compiles `bsconfig-test.json`, then runs Rooibos **on the device**. It only passes if the output contains `RESULT: Success`. To run a subset, annotate a suite or test with `@only` in its `.spec.bs` (remove before committing).
 - `npm run logs` — stream the device console (port 8085).
 - `npm run live-check` — Node script that walks login → addons → meta → streams → Real-Debrid → HLS → subtitles against the real services with the account in `.env`.
+- `npm run brand` — regenerates the channel icon, splash and logo (plus theme images) from the `title=` line of `src/manifest`. To rename the app: edit that line, run it, commit the images.
 - `npm run photos -- <dir>` — optional: resizes personal photos into `src/images/photos/` (git-ignored). The intro and the player's loading overlay show one (`Photos_next`, never the last one shown); without photos they look as usual.
 
 Device gotchas when running these:
@@ -22,8 +21,8 @@ Device gotchas when running these:
 
 ## Architecture
 
-- `src/source/lib/*.brs` — pure logic, unit-tested: `Stremio` (API requests/parsing), `Addons` (manifest routing, URLs, stream parsing and ranking), `Meta`, `Library` (continue watching, progress updates, pending queue), `RealDebrid`, `Subtitles`, `Media` (codec sniffing from file headers), `Playback` (player decisions), `Format`. Network helpers `Http`/`Storage` and the operations in `Flows.brs` run only inside the Task.
-- `src/components/tasks/ApiTask` — the single Task node. Screens call `Ui_runTask(op, args, callback)`; `Flows_run` dispatches `boot`, `login`, `catalog`, `search`, `meta`, `streams`, `play`, `saveProgress`, `shiftSubtitle`. All network I/O happens here, never on the render thread.
+- `src/source/lib/*.brs` — pure logic, unit-tested: `Stremio` (API requests/parsing), `Addons` (manifest routing, URLs, stream parsing and ranking), `Meta`, `Library` (continue watching, progress updates, pending queue), `RealDebrid`, `Subtitles`, `Media` (codec sniffing from file headers), `Playback` (player decisions), `Format`, `Art` (artwork URLs sized for the Roku), `Intro` (intro vs. boot timing), `Photos` (optional loading-screen photos), `Rows` (home focus after refreshing "Continuar viendo"), `Sources` (sources screen texts/tabs), `Tracks` (audio tracks and subtitle style), `Watched` (Stremio's per-episode watched flags, read only). Network helpers `Http`/`Storage` and the operations in `Flows.brs` run only inside the Task.
+- `src/components/tasks/ApiTask` — the single Task node. Screens call `Ui_runTask(op, args, callback)`; `Flows_run` dispatches `boot`, `login`, `catalog`, `search`, `meta`, `streams`, `play`, `saveProgress`, `setInList`, `saveSubStyle`, `noteFailedFile`, `shiftSubtitle` (see `Flows_run` in `src/source/lib/Flows.brs`). All network I/O happens here, never on the render thread.
 - `src/components/MainScene` — screen stack. Screens extend `Screen` (`params`, `active`, `navigate`); navigation is always `{ action: "push"|"back"|"boot", ... }`. `m.global.session` holds `authKey`, slim `addons`, `library`, `libraryLoaded`, `rdKey`; reading it deep-copies the whole library, so read it once per handler.
 - Each component XML has its own script scope: a component can only call lib functions whose `.brs` it includes with `<script uri="pkg:/source/lib/...">`. `bsc` reports a missing include as "Cannot find function".
 - Tests live in `src/source/tests/*.spec.bs` (Rooibos only finds specs in the `source` scope; the release bsconfig excludes them). `src/source/main.bs` must stay `.bs` so Rooibos can inject `Rooibos_init`.
