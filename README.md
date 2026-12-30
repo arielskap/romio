@@ -13,15 +13,15 @@ Cliente no oficial para Roku (modo desarrollador) que usa tu cuenta de Stremio: 
 ## Uso
 
 1. `cp .env.example .env` y completá `ROKU_HOST`, `ROKU_PASSWORD`, `STREMIO_EMAIL` y `STREMIO_PASSWORD`
-2. `npm install`
-3. `npm run deploy` instala la app en el Roku
+2. `bun install`
+3. `bun run deploy` instala la app en el Roku
 
 | Comando | Qué hace |
 |---|---|
-| `npm test` | Corre los tests de Rooibos en el Roku (borra la sesión guardada: después hay que volver a iniciar sesión) |
-| `npm run live-check` | Recorre el flujo completo contra Stremio y Real-Debrid con tu cuenta |
-| `npm run logs` | Muestra el log del Roku (puerto 8085; cerralo antes de `npm test`, que usa el mismo puerto) |
-| `npm run photos -- <carpeta>` | Opcional: copia fotos propias a `src/images/photos` (ignorada por git) para mostrarlas en las pantallas de carga |
+| `bun run test` | Corre los tests de Rooibos en el Roku (borra la sesión guardada: después hay que volver a iniciar sesión) |
+| `bun run live-check` | Recorre el flujo completo contra Stremio y Real-Debrid con tu cuenta |
+| `bun run logs` | Muestra el log del Roku (puerto 8085; cerralo antes de `bun run test`, que usa el mismo puerto) |
+| `bun run photos <carpeta>` | Opcional: copia fotos propias a `src/images/photos` (ignorada por git) para mostrarlas en las pantallas de carga |
 
 ## En la tele
 
@@ -35,7 +35,7 @@ Cliente no oficial para Roku (modo desarrollador) que usa tu cuenta de Stremio: 
 - El resto se reproduce convertido por Real-Debrid, que convierte solo en orden desde el principio. Si retomás o adelantás a una parte que todavía no convirtió, el video se traba: en saltos cortos la app espera hasta un minuto, y si no, vuelve a donde estabas (o al principio, sin pisar tu progreso guardado).
 - Algunas fuentes marcadas como cacheadas (`[RD+]`) en realidad no lo están; la app te ofrece probar la siguiente.
 - No incluye perfiles, catálogos de anime, YouTube, archivos locales ni trailers.
-- Si se hace un factory reset del Roku, hay que volver a activar el modo desarrollador y correr `npm run deploy`.
+- Si se hace un factory reset del Roku, hay que volver a activar el modo desarrollador y correr `bun run deploy`.
 
 ## Aviso
 

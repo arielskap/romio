@@ -7,7 +7,7 @@ if (!ROKU_HOST || !ROKU_PASSWORD) {
 }
 try {
   // Compile first: with compile errors the Rooibos CLI deploys anyway and waits forever.
-  execFileSync('npx', ['bsc', '--project', 'bsconfig-test.json', '--createPackage', 'false'], { stdio: 'inherit' })
+  execFileSync('bunx', ['bsc', '--project', 'bsconfig-test.json', '--createPackage', 'false'], { stdio: 'inherit' })
 } catch {
   process.exit(1)
 }

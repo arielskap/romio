@@ -1,4 +1,4 @@
-' Optional photos for the loading screens, added with `npm run photos` into a git-ignored folder.
+' Optional photos for the loading screens, added with `bun run photos` into a git-ignored folder.
 ' Without photos, Photos_next returns "" and the screens look as usual.
 
 ' One image name from `files` (ListDir output) chosen by `roll` in [0, 1), never `last` while there are others.

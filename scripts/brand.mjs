@@ -1,5 +1,5 @@
 // Generates the channel icon, splash and logo from the `title=` line of src/manifest, plus the theme images,
-// so renaming the app is: edit that line, run `npm run brand`, commit the images.
+// so renaming the app is: edit that line, run `bun run brand`, commit the images.
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'

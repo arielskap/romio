@@ -6,17 +6,17 @@ Roku (BrightScript + SceneGraph) app that works like the user's Stremio account:
 
 All scripts read `.env` (`ROKU_HOST`, `ROKU_PASSWORD`, `STREMIO_EMAIL`, `STREMIO_PASSWORD`; see `.env.example`).
 
-- `npm run build` — compile with BrighterScript (`bsc`) into `out/staging`. Use it as the typecheck: it catches undefined functions, wrong arg counts and reserved identifiers.
-- `npm run deploy` — compile and sideload to the Roku. Keeps the saved session.
-- `npm test` — compiles `bsconfig-test.json`, then runs Rooibos **on the device**. It only passes if the output contains `RESULT: Success`. To run a subset, annotate a suite or test with `@only` in its `.spec.bs` (remove before committing).
-- `npm run logs` — stream the device console (port 8085).
-- `npm run live-check` — Node script that walks login → addons → meta → streams → Real-Debrid → HLS → subtitles against the real services with the account in `.env`.
-- `npm run brand` — regenerates the channel icon, splash and logo (plus theme images) from the `title=` line of `src/manifest`. To rename the app: edit that line, run it, commit the images.
-- `npm run photos -- <dir>` — optional: resizes personal photos into `src/images/photos/` (git-ignored). The intro and the player's loading overlay show one (`Photos_next`, never the last one shown); without photos they look as usual.
+- `bun run build` — compile with BrighterScript (`bsc`) into `out/staging`. Use it as the typecheck: it catches undefined functions, wrong arg counts and reserved identifiers.
+- `bun run deploy` — compile and sideload to the Roku. Keeps the saved session.
+- `bun run test` — compiles `bsconfig-test.json`, then runs Rooibos **on the device**. It only passes if the output contains `RESULT: Success`. To run a subset, annotate a suite or test with `@only` in its `.spec.bs` (remove before committing).
+- `bun run logs` — stream the device console (port 8085).
+- `bun run live-check` — Node script that walks login → addons → meta → streams → Real-Debrid → HLS → subtitles against the real services with the account in `.env`.
+- `bun run brand` — regenerates the channel icon, splash and logo (plus theme images) from the `title=` line of `src/manifest`. To rename the app: edit that line, run it, commit the images.
+- `bun run photos <dir>` — optional: resizes personal photos into `src/images/photos/` (git-ignored). The intro and the player's loading overlay show one (`Photos_next`, never the last one shown); without photos they look as usual.
 
 Device gotchas when running these:
-- The console port 8085 accepts one client. Stop `npm run logs` (or any `nc` to 8085) before `npm test`, or Rooibos fails with "already in use". A killed client can keep the port busy for a while.
-- `npm test` installs the test build in the dev channel, which shares the app's registry. The Rooibos CLI deletes the dev channel before sideloading (wiping the registry, so the session); `scripts/keep-registry.cjs` turns that off, and tests that touch `authKey`/`lastEmail` save and restore them. Run `npm run deploy` afterwards: otherwise opening the app runs the test suite.
+- The console port 8085 accepts one client. Stop `bun run logs` (or any `nc` to 8085) before `bun run test`, or Rooibos fails with "already in use". A killed client can keep the port busy for a while.
+- `bun run test` installs the test build in the dev channel, which shares the app's registry. The Rooibos CLI deletes the dev channel before sideloading (wiping the registry, so the session); `scripts/keep-registry.cjs` turns that off, and tests that touch `authKey`/`lastEmail` save and restore them. Run `bun run deploy` afterwards: otherwise opening the app runs the test suite.
 - To drive the UI without a person: ECP keypresses (`curl -d '' http://$ROKU_HOST:8060/keypress/<Key>`, `Lit_<char>` to type), `/query/media-player` for playback state/container/position, and screenshots via the dev installer (`POST /plugin_inspect` with `mysubmit=Screenshot`, then `GET /pkgs/dev.jpg`, digest auth `rokudev`). Video frames don't appear in screenshots; subtitles and overlays do.
 
 ## Architecture

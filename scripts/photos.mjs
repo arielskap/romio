@@ -1,6 +1,6 @@
 // Copies personal photos into src/images/photos (git-ignored), resized so they stay light on the Roku.
 // The app shows one of them, a different one each time, on the intro and the player's loading screen.
-// Usage: npm run photos -- <folder>   (replaces the photos copied before; macOS only)
+// Usage: bun run photos <folder>   (replaces the photos copied before; macOS only)
 import { execFileSync } from 'node:child_process'
 import { cpSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -23,7 +23,7 @@ function run(argv) {
 
 const source = process.argv[2]
 if (!source) {
-  console.error('Uso: npm run photos -- <carpeta con fotos>')
+  console.error('Uso: bun run photos <carpeta con fotos>')
   process.exit(1)
 }
 
